@@ -144,5 +144,6 @@ api.add_resource(AdminUpdateDoctorAPI, "/admin/doctor/<int:doctor_id>")
 api.add_resource(AdminBlacklistPatientAPI, "/admin/patient/<int:patient_id>/blacklist")
 
 
+
 if __name__ == "__main__":
     app.run(debug=True)

@@ -21,6 +21,7 @@ const routes = [
 
   { path: '/patient/profile/edit', component: () => import('../views/EditProfile.vue') },
   { path: '/admin/doctor/:id/edit', component: () => import('../views/EditDoctor.vue') },
+
 ]
 
 const router = createRouter({

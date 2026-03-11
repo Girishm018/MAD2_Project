@@ -816,3 +816,8 @@ class EditPatientProfileAPI(Resource):
         db.session.commit()
         cache.clear()
         return make_response(jsonify({"message": "Profile updated successfully"}), 200) 
+
+
+# =====================================================
+# PAYMENT API
+# =====================================================

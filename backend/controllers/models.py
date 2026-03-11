@@ -3,9 +3,7 @@ from controllers.database import db
 from flask_security import UserMixin, RoleMixin
 
 
-# ==============================
-# USER & ROLE MODELS (Already Defined)
-# ==============================
+
 
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
@@ -17,16 +15,16 @@ class User(db.Model, UserMixin):
     fs_uniquifier = db.Column(db.String(255), unique=True, nullable=False)
     fs_token_uniqifier = db.Column(db.String(255), unique=True, nullable=True)
 
-    # Extra fields for HMS
+
     full_name = db.Column(db.String(150))
     phone = db.Column(db.String(20))
-    specialization = db.Column(db.String(150))  # Only for doctors
+    specialization = db.Column(db.String(150))  
     blacklisted = db.Column(db.Boolean, default=False)
 
     roles = db.relationship('Role', secondary='user_roles',
                             backref=db.backref('users', lazy='dynamic'))
 
-    # Relationships
+    
     appointments_as_patient = db.relationship(
         'Appointment',
         foreign_keys='Appointment.patient_id',
@@ -54,9 +52,6 @@ class UserRoles(db.Model):
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'))
 
 
-# ==============================
-# DEPARTMENT MODEL
-# ==============================
 
 class Department(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -66,10 +61,7 @@ class Department(db.Model):
     doctors = db.relationship('DoctorProfile', backref='department', lazy=True)
 
 
-# ==============================
-# DOCTOR PROFILE MODEL
-# (Separate from User for clean design)
-# ==============================
+
 
 class DoctorProfile(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -82,10 +74,6 @@ class DoctorProfile(db.Model):
 
     user = db.relationship('User', backref='doctor_profile', uselist=False)
 
-
-# ==============================
-# APPOINTMENT MODEL
-# ==============================
 
 class Appointment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -103,7 +91,7 @@ class Appointment(db.Model):
 
     treatment = db.relationship('Treatment', backref='appointment', uselist=False)
 
-    # Prevent double booking
+    
     __table_args__ = (
         db.UniqueConstraint(
             'doctor_id',
@@ -114,9 +102,7 @@ class Appointment(db.Model):
     )
 
 
-# ==============================
-# TREATMENT MODEL
-# ==============================
+
 
 class Treatment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -132,9 +118,7 @@ class Treatment(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
-# ==============================
-# DOCTOR AVAILABILITY (7 Days)
-# ==============================
+
 
 class DoctorAvailability(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -157,9 +141,7 @@ class DoctorAvailability(db.Model):
     )
 
 
-# ==============================
-# PAYMENT MODEL (Dummy Portal Support)
-# ==============================
+
 
 class Payment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -169,14 +151,11 @@ class Payment(db.Model):
 
     amount = db.Column(db.Float)
     payment_status = db.Column(db.String(20), default="Pending")  
-    # Pending / Paid / Failed
 
     transaction_date = db.Column(db.DateTime, default=datetime.utcnow)
 
 
-# ==============================
-# MONTHLY REPORT LOG (For Celery)
-# ==============================
+
 
 class MonthlyReportLog(db.Model):
     id = db.Column(db.Integer, primary_key=True)
